@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tap Mine</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="coins">🪙 <span id="coins">0</span></div>
+
+    <div class="energy-container">
+      <div>⚡ <span id="energy">500</span>/500</div>
+      <div class="energy-bar">
+        <div id="energyFill"></div>
+      </div>
+      <div id="refillTimer" style="display: none; margin-top: 8px; font-size: 14px; color: #ff6b6b; font-weight: bold;">Refilling in: <span id="timerText">0:00</span></div>
+    </div>
+
+    <div style="margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px;">
+      <div>⛏ <span id="minerCount">0</span> Miners | 💰 <span id="passiveIncome">0</span>/s</div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div id="homePage" class="page active">
+    <div class="tap-wrapper">
+      <img src="character.png" id="tapCharacter">
+    </div>
+
+    <div class="tap-info">
+      <div>Points per tap</div>
+      <div class="tap-value" id="tapValue">1</div>
+      <div id="criticalIndicator" style="color: #ff6b6b; font-size: 18px; margin-top: 10px; display: none;">⚡ CRITICAL HIT!</div>
+    </div>
+  </div>
+
+  <!-- MINE SHOP -->
+  <div id="minePage" class="page">
+    <div class="shop-title">Mine Shop</div>
+    <div id="mineContainer" class="mine-grid"></div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <button onclick="showPage('homePage')">🏠</button>
+    <button onclick="showPage('minePage')">⛏</button>
+    <!-- separate pages for leaderboard/referral -->
+    <a href="leaderboard.html" class="nav-link">🏆</a>
+    <a href="referral.html" class="nav-link">👥</a>
+  </div>
+
+</div>
+
+<audio id="tapSound" src="tap.wav" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
